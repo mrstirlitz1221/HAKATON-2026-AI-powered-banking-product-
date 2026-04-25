@@ -1,0 +1,174 @@
+{
+    "model_name": "extra_trees",
+    "selection_metric": "f1_oof",
+    "trained_at": "2026-04-24T22:09:57",
+    "threshold": 0.48999999999999994,
+    "comparison": [
+        {
+            "model": "extra_trees",
+            "f1_oof": 0.6025641025641025,
+            "best_threshold": 0.48999999999999994,
+            "precision_oof": 0.49473684210526314,
+            "recall_oof": 0.7704918032786885,
+            "roc_auc_oof": 0.7459311239532964,
+            "pr_auc_oof": 0.5544811755482041
+        },
+        {
+            "model": "soft_voting_ensemble",
+            "f1_oof": 0.5913621262458472,
+            "best_threshold": 0.4699999999999999,
+            "precision_oof": 0.4972067039106145,
+            "recall_oof": 0.7295081967213115,
+            "roc_auc_oof": 0.7351692416558556,
+            "pr_auc_oof": 0.5437594034325899
+        },
+        {
+            "model": "random_forest",
+            "f1_oof": 0.5910652920962199,
+            "best_threshold": 0.48999999999999994,
+            "precision_oof": 0.5088757396449705,
+            "recall_oof": 0.7049180327868853,
+            "roc_auc_oof": 0.7274442740889255,
+            "pr_auc_oof": 0.5231353994035949
+        },
+        {
+            "model": "logistic_regression",
+            "f1_oof": 0.5909090909090909,
+            "best_threshold": 0.4599999999999999,
+            "precision_oof": 0.489247311827957,
+            "recall_oof": 0.7459016393442623,
+            "roc_auc_oof": 0.7464618469159099,
+            "pr_auc_oof": 0.553561419630845
+        },
+        {
+            "model": "xgboost",
+            "f1_oof": 0.5874587458745875,
+            "best_threshold": 0.4599999999999999,
+            "precision_oof": 0.49171270718232046,
+            "recall_oof": 0.7295081967213115,
+            "roc_auc_oof": 0.7230510673428471,
+            "pr_auc_oof": 0.48558380644708765
+        },
+        {
+            "model": "catboost",
+            "f1_oof": 0.5857142857142857,
+            "best_threshold": 0.5199999999999999,
+            "precision_oof": 0.5189873417721519,
+            "recall_oof": 0.6721311475409836,
+            "roc_auc_oof": 0.730068404292959,
+            "pr_auc_oof": 0.5513357110966091
+        },
+        {
+            "model": "lightgbm",
+            "f1_oof": 0.5855513307984791,
+            "best_threshold": 0.48999999999999994,
+            "precision_oof": 0.5460992907801419,
+            "recall_oof": 0.6311475409836066,
+            "roc_auc_oof": 0.734225734166765,
+            "pr_auc_oof": 0.5475112241069133
+        },
+        {
+            "model": "stacking_ensemble",
+            "f1_oof": 0.5836298932384342,
+            "best_threshold": 0.5299999999999999,
+            "precision_oof": 0.5157232704402516,
+            "recall_oof": 0.6721311475409836,
+            "roc_auc_oof": 0.741980186342729,
+            "pr_auc_oof": 0.5374919570226904
+        }
+    ],
+    "best_params": {
+        "clf__n_estimators": 200,
+        "clf__min_samples_leaf": 3,
+        "clf__max_features": "log2",
+        "clf__max_depth": 3
+    },
+    "test": {
+        "threshold": 0.48999999999999994,
+        "accuracy": 0.65,
+        "roc_auc": 0.7838095238095238,
+        "pr_auc": 0.6083601691642052,
+        "precision_default": 0.45454545454545453,
+        "recall_default": 0.8333333333333334,
+        "f1_default": 0.5882352941176471,
+        "f2_default": 0.7142857142857143,
+        "approval_rate": 0.45,
+        "bad_rate_among_approved": 0.1111111111111111,
+        "confusion_matrix": {
+            "tn_good_correct": 40,
+            "fp_good_rejected": 30,
+            "fn_bad_approved": 5,
+            "tp_bad_rejected": 25
+        }
+    },
+    "feature_importance": [
+        {
+            "feature": "interest_rate",
+            "importance": 0.05951111822957533
+        },
+        {
+            "feature": "past_due_x_inquiries",
+            "importance": 0.03178808925209159
+        },
+        {
+            "feature": "past_due_30d",
+            "importance": 0.02642045431161002
+        },
+        {
+            "feature": "past_due_x_interest",
+            "importance": 0.019613656168707083
+        },
+        {
+            "feature": "employment_to_age",
+            "importance": 0.012847392850763584
+        },
+        {
+            "feature": "employment_years",
+            "importance": 0.009263056225417876
+        },
+        {
+            "feature": "income_per_employment_year",
+            "importance": 0.001821572002294891
+        },
+        {
+            "feature": "loan_term_months",
+            "importance": 0.0017507002801120386
+        },
+        {
+            "feature": "inquiries_6m",
+            "importance": -0.0007340285511795219
+        },
+        {
+            "feature": "interest_x_term",
+            "importance": -0.0011057314818701757
+        },
+        {
+            "feature": "monthly_income",
+            "importance": -0.003944348823866928
+        },
+        {
+            "feature": "payment_to_income",
+            "importance": -0.010281973377477776
+        },
+        {
+            "feature": "interest_x_loan",
+            "importance": -0.010972136202475197
+        },
+        {
+            "feature": "loan_to_annual_income",
+            "importance": -0.013784196017519585
+        },
+        {
+            "feature": "age",
+            "importance": -0.018598579602278793
+        },
+        {
+            "feature": "loan_to_monthly_income",
+            "importance": -0.024874274145613457
+        },
+        {
+            "feature": "loan_amount",
+            "importance": -0.04399829318052536
+        }
+    ]
+}

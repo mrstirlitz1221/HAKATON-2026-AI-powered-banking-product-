@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Credit AI — кредитный скоринг</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🏦</div>
+        <div>
+          <div class="brand-title">Credit AI</div>
+          <div class="brand-subtitle">Risk scoring platform</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-page="score">🛡️ <span>Скоринг</span></button>
+        <button class="nav-item" data-page="history">🕘 <span>История</span></button>
+        <button class="nav-item" data-page="model">📊 <span>Модель</span></button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="spark">✨</div>
+        <div>
+          <b>Hackathon MVP</b>
+          <span>Flask + SQLite + ML model</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="content">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">AI-powered banking product</div>
+          <h1>Система кредитного скоринга</h1>
+          <p>Оценивает риск дефолта клиента, применяет бизнес-правила и сохраняет историю заявок.</p>
+        </div>
+        <div class="hero-badge" id="healthBadge">Проверка...</div>
+      </section>
+
+      <section class="page active" id="page-score">
+        <div class="dashboard-grid" id="dashboardCards"></div>
+
+        <div class="grid two">
+          <section class="card form-card">
+            <div class="card-head">
+              <div>
+                <h2>Новая заявка</h2>
+                <p>Введите данные клиента для скоринга.</p>
+              </div>
+              <div class="demo-buttons">
+                <button class="ghost" data-demo="good">Низкий риск</button>
+                <button class="ghost" data-demo="medium">Проверка</button>
+                <button class="ghost" data-demo="bad">Отказ</button>
+              </div>
+            </div>
+
+            <form id="scoreForm" class="form-grid">
+              <label class="wide">
+                <span>Имя клиента / заявки</span>
+                <input name="applicant_name" type="text" value="Demo client" />
+              </label>
+
+              <label class="wide">
+                <span>ПИН клиента / персональный номер</span>
+                <input name="personal_number" type="text" minlength="1" maxlength="14" value="20501200123456" required />
+              </label>
+
+              <label>
+                <span>Возраст клиента</span>
+                <input name="age" type="number" min="0" max="120" step="1" value="35" />
+              </label>
+
+              <label>
+                <span>Месячный доход</span>
+                <input name="monthly_income" type="number" min="0" step="1000" value="60000" />
+              </label>
+
+              <label>
+                <span>Стаж работы</span>
+                <input name="employment_years" type="number" min="0" max="80" step="1" value="7" />
+              </label>
+
+              <label>
+                <span>Сумма кредита</span>
+                <input name="loan_amount" type="number" min="0" step="10000" value="500000" />
+              </label>
+
+              <label>
+                <span>Срок кредита, месяцев</span>
+                <input name="loan_term_months" type="number" min="1" max="360" step="1" value="24" />
+              </label>
+
+              <label>
+                <span>Процентная ставка, %</span>
+                <input name="interest_rate" type="number" min="0" max="150" step="0.5" value="25" />
+              </label>
+
+              <label>
+                <span>Просрочки 30+ дней</span>
+                <input name="past_due_30d" type="number" min="0" step="1" value="0" />
+              </label>
+
+              <label>
+                <span>Запросы за 6 месяцев</span>
+                <input name="inquiries_6m" type="number" min="0" step="1" value="1" />
+              </label>
+
+              <button class="primary wide" type="submit">Оценить кредитную заявку</button>
+            </form>
+          </section>
+
+          <section class="card result-card" id="resultCard">
+            <div class="empty-state">
+              <div class="big-icon">🧠</div>
+              <h2>Результат появится здесь</h2>
+              <p>После отправки заявки модель покажет вероятность дефолта, уровень риска и решение.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-history">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>История заявок</h2>
+              <p>Все скоринги сохраняются в локальную SQLite-базу.</p>
+            </div>
+            <div class="actions-row"><a class="secondary-link" href="/api/export">Скачать Excel</a><button class="danger" id="clearHistoryBtn">Очистить историю</button></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Клиент</th>
+                  <th>ПИН</th>
+                  <th>Доход</th>
+                  <th>Кредит</th>
+                  <th>P(default)</th>
+                  <th>Риск</th>
+                  <th>Решение</th>
+                </tr>
+              </thead>
+              <tbody id="historyTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="page-model">
+        <div class="grid two">
+          <section class="card" id="modelInfoCard"></section>
+          <section class="card">
+            <h2>Как работает система</h2>
+            <div class="steps">
+              <div><b>1</b><span>Клиент вводит данные заявки</span></div>
+              <div><b>2</b><span>Backend применяет бизнес-валидацию</span></div>
+              <div><b>3</b><span>ML-модель считает вероятность дефолта</span></div>
+              <div><b>4</b><span>Результат сохраняется в SQLite</span></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2>Метрики модели</h2>
+          <div class="metrics-grid" id="metricsGrid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

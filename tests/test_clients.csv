@@ -1,0 +1,4 @@
+personal_number,age,monthly_income,employment_years,loan_amount,loan_term_months,interest_rate,past_due_30d,inquiries_6m
+20501200123456,45,120000,20,150000,24,15,0,0
+10506200123457,51,60000,20,500000,12,25,0,0
+20101200123458,12,0,0,123123123,123,1,0,0
